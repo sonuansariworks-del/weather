@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- =========================================
+                    META TAGS
+    ========================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =========================================
+                    TITLE
+    ========================================== -->
+  <title>Weather App | Sonu Ansari</title>
+
+  <!-- =========================================
+                    FAVICON
+    ========================================== -->
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1779/1779940.png">
+
+  <!-- =========================================
+                    GOOGLE FONT
+    ========================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- =========================================
+                    LEAFLET CSS
+    ========================================== -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+  <!-- =========================================
+                    MAIN CSS
+    ========================================== -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- =========================================
+                    BACKGROUND BLUR
+    ========================================== -->
+  <div class="bg-blur blur-1"></div>
+  <div class="bg-blur blur-2"></div>
+
+  <!-- =========================================
+                    MAIN CONTAINER
+    ========================================== -->
+  <div class="container">
+
+    <!-- =========================================
+                        NAVBAR
+        ========================================== -->
+    <header class="navbar">
+
+      <!-- LOGO -->
+      <div class="logo">
+        <h1>
+          Weather<span>Live</span>
+        </h1>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="nav-links">
+
+        <a href="#">
+          Home
+        </a>
+
+        <a href="#">
+          Forecast
+        </a>
+
+        <a href="#">
+          Weather Map
+        </a>
+
+        <a href="#">
+          Contact
+        </a>
+
+      </nav>
+
+      <!-- THEME BUTTON -->
+      <button class="theme-btn">
+        🌙
+      </button>
+
+    </header>
+
+    <!-- =========================================
+                        HERO SECTION
+        ========================================== -->
+    <section class="hero-section">
+
+      <!-- LEFT CONTENT -->
+      <div class="hero-content">
+
+        <h2>
+          Live Weather Forecast App
+        </h2>
+
+        <p>
+          Search any city around the world and get real-time weather details, temperature,
+          forecast, humidity, wind speed, and interactive maps.
+        </p>
+
+        <!-- SEARCH BOX -->
+        <div class="search-box">
+
+          <input type="text" placeholder="Search city name...">
+
+          <button class="search-btn">
+            Search
+          </button>
+
+          <button class="location-btn">
+            📍 My Location
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================
+                        CURRENT WEATHER
+        ========================================== -->
+    <section class="current-weather">
+
+      <!-- WEATHER CARD -->
+      <div class="weather-card">
+
+        <!-- TOP -->
+        <div class="weather-top">
+
+          <!-- CITY INFO -->
+          <div class="city-info">
+
+            <h2>
+              Karnal
+            </h2>
+
+            <p>
+              Loading date...
+            </p>
+
+          </div>
+
+          <!-- WEATHER ICON -->
+          <div class="weather-icon">
+
+          </div>
+
+        </div>
+
+        <!-- TEMPERATURE -->
+        <div class="temperature">
+
+          <h1>
+            32°C
+          </h1>
+
+          <p>
+            Sunny
+          </p>
+
+        </div>
+
+        <!-- EXTRA INFO -->
+        <div class="weather-extra">
+
+          <!-- HUMIDITY -->
+          <div class="extra-box">
+
+            <h3>
+              Humidity
+            </h3>
+
+            <p>
+              60%
+            </p>
+
+          </div>
+
+          <!-- WIND -->
+          <div class="extra-box">
+
+            <h3>
+              Wind
+            </h3>
+
+            <p>
+              12 km/h
+            </p>
+
+          </div>
+
+          <!-- PRESSURE -->
+          <div class="extra-box">
+
+            <h3>
+              Pressure
+            </h3>
+
+            <p>
+              1012 mb
+            </p>
+
+          </div>
+
+          <!-- VISIBILITY -->
+          <div class="extra-box">
+
+            <h3>
+              Visibility
+            </h3>
+
+            <p>
+              10 km
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================
+                        HOURLY FORECAST
+        ========================================== -->
+    <section class="hourly-forecast">
+
+      <!-- SECTION TITLE -->
+      <div class="section-title">
+
+        <h2>
+          Hourly Forecast
+        </h2>
+
+      </div>
+
+      <!-- FORECAST CONTAINER -->
+      <div class="forecast-container">
+
+        <!-- FORECAST CARD -->
+        <div class="forecast-card">
+
+          <p>
+            09:00
+          </p>
+
+          <img src="https://cdn.weatherapi.com/weather/64x64/day/113.png">
+
+          <h3>
+            31°C
+          </h3>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================
+                        WEEKLY FORECAST
+        ========================================== -->
+    <section class="weekly-forecast">
+
+      <!-- SECTION TITLE -->
+      <div class="section-title">
+
+        <h2>
+          7 Day Forecast
+        </h2>
+
+      </div>
+
+      <!-- WEEKLY CONTAINER -->
+      <div class="weekly-container">
+
+        <!-- DAY CARD -->
+        <div class="day-card">
+
+          <h3>
+            Monday
+          </h3>
+
+          <img src="https://cdn.weatherapi.com/weather/64x64/day/113.png">
+
+          <p>
+            34° / 24°
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================
+                        WEATHER DETAILS
+        ========================================== -->
+    <section class="weather-details">
+
+      <!-- SECTION TITLE -->
+      <div class="section-title">
+
+        <h2>
+          Weather Details
+        </h2>
+
+      </div>
+
+      <!-- DETAILS GRID -->
+      <div class="details-grid">
+
+        <!-- FEELS LIKE -->
+        <div class="detail-card">
+
+          <h3>
+            Feels Like
+          </h3>
+
+          <p>
+            35°C
+          </p>
+
+        </div>
+
+        <!-- UV INDEX -->
+        <div class="detail-card">
+
+          <h3>
+            UV Index
+          </h3>
+
+          <p>
+            5
+          </p>
+
+        </div>
+
+        <!-- SUNRISE -->
+        <div class="detail-card">
+
+          <h3>
+            Sunrise
+          </h3>
+
+          <p>
+            05:20 AM
+          </p>
+
+        </div>
+
+        <!-- SUNSET -->
+        <div class="detail-card">
+
+          <h3>
+            Sunset
+          </h3>
+
+          <p>
+            06:55 PM
+          </p>
+
+        </div>
+
+        <!-- AIR QUALITY -->
+        <div class="detail-card">
+
+          <h3>
+            Air Quality
+          </h3>
+
+          <p>
+            Good
+          </p>
+
+        </div>
+
+        <!-- CLOUD -->
+        <div class="detail-card">
+
+          <h3>
+            Cloud
+          </h3>
+
+          <p>
+            20%
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================
+                        MAP SECTION
+        ========================================== -->
+    <section class="map-section">
+
+      <!-- SECTION TITLE -->
+      <div class="section-title">
+
+        <h2>
+          Weather Map
+        </h2>
+
+      </div>
+
+      <!-- MAP -->
+      <div id="map"></div>
+
+    </section>
+
+    <!-- =========================================
+                        LOADER
+        ========================================== -->
+    <div class="loader-container">
+
+      <div class="loader"></div>
+
+      <p>
+        Loading weather data...
+      </p>
+
+    </div>
+
+    <!-- =========================================
+                        ERROR MESSAGE
+        ========================================== -->
+    <div class="error-message">
+
+      <p>
+        ❌ City not found. Please try again.
+      </p>
+
+    </div>
+
+    <!-- =========================================
+                        FOOTER
+        ========================================== -->
+    <footer class="footer">
+
+      <p>
+        © 2026 WeatherLive App | Developed by Sonu Ansari
+      </p>
+
+    </footer>
+
+  </div>
+
+  <!-- =========================================
+                    LEAFLET JS
+    ========================================== -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- =========================================
+                    MAIN JS
+    ========================================== -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
